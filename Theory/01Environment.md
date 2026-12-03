@@ -12,7 +12,9 @@
 
 ### 문제 개요
 
-> NCS 능력단위 `네트워크 프로그래밍 구현`(2수준) 평가 실습 프로젝트이다. 학생은 `src/` 폴더의 파일만 구현하고, Swing UI와 런처는 `provided/` 폴더에 완성된 형태로 제공되어 수정하지 않는다. 문제는 세 가지이다.
+> 채팅 서버, 채팅 클라이언트, 도서 관리 화면을 만드는 네트워크 프로그래밍 실습 프로젝트다.
+
+직접 구현하는 코드는 `src/`에 있고, Swing 화면과 런처는 `provided/`의 완성된 파일을 쓴다.
 
 <br>
 
@@ -24,7 +26,6 @@
 
 <br>
 
-> 조 단위 협업으로 진행했다. 조장은 DB와 GitHub 환경, 통합, 시연을 맡고 조원은 채팅 서버와 핸들러, 채팅 클라이언트, `Book`과 `DBUtil`, `BookDAO`를 나눠 구현했다. Git은 브랜치를 나눠 작업하고 PR로 합치는 흐름을 썼다.
 
 <br>
 
@@ -32,7 +33,10 @@
 
 ### JDK와 JDBC 드라이버
 
-> JDK 17 이상을 설치하고 `java -version`, `javac -version`으로 확인한다. MySQL Connector/J(jar)를 `lib/` 폴더에 넣고 이클립스의 Build Path에 추가한다. 이 저장소에는 사용한 `mysql-connector-j-9.7.0.jar`를 `lib/`에 함께 올려 두었고, `.classpath`가 이 파일을 가리킨다.
+> JDK 17 이상과 MySQL Connector/J를 준비한다.
+
+- `java -version`, `javac -version`으로 설치를 확인한다.
+- Connector/J(`mysql-connector-j-9.7.0.jar`)는 `lib/`에 있고 `.classpath`가 가리킨다.
 
 <br>
 
@@ -51,7 +55,9 @@
 
 ### MySQL 데이터베이스
 
-> `db/schema.sql`이 `BookDB` 데이터베이스와 `dbconn` 계정, 권한, 테이블 6개(회원, 분류, 도서, 대여, 예약, 부록)와 예제 데이터를 한꺼번에 만든다. 접속 계정의 비밀번호는 `YOUR_PASSWORD`로 비워 두었으니 본인 값으로 바꿔 실행한다.
+> `db/schema.sql`을 실행하면 `BookDB`, `dbconn` 계정, 테이블 6개(회원, 분류, 도서, 대여, 예약, 부록)와 예제 데이터가 만들어진다.
+
+계정 비밀번호는 `YOUR_PASSWORD`를 본인 값으로 바꿔 실행한다.
 
 <br>
 
@@ -75,7 +81,11 @@ mysql -uroot -p < db\schema.sql
 
 ### 접속 정보 분리
 
-> 접속 정보를 코드에 쓰지 않고 `config/db.properties`로 분리한다. `config/db.properties.sample`을 복사해 `db.properties`로 만든 뒤 본인 환경에 맞게 고치고, `db.properties`는 `.gitignore`에 등록해 커밋되지 않게 한다. MySQL 8의 기본 인증 방식이 서버 공개키를 요구하므로 URL에 `allowPublicKeyRetrieval=true`를 붙인다.
+> 접속 정보는 `config/db.properties`에 따로 둔다.
+
+- `db.properties.sample`을 복사해 `db.properties`를 만들고 값을 고친다.
+- `db.properties`는 `.gitignore`에 등록한다.
+- MySQL 8 접속 URL에는 `allowPublicKeyRetrieval=true`를 붙인다.
 
 <br>
 
@@ -94,7 +104,9 @@ db.password=YOUR_PASSWORD
 
 ### 빌드와 실행
 
-> `build.bat`이 `src`와 `provided`의 소스를 컴파일해 `bin/`에 만든다. 이후 배치 파일로 서버, 채팅 클라이언트, 도서 관리 화면, 메뉴(런처)를 실행한다.
+> `build.bat`이 `src`와 `provided`를 컴파일해 `bin/`에 만든다.
+
+서버, 채팅 클라이언트, 도서 관리 화면, 런처는 각각의 배치 파일로 실행한다.
 
 <br>
 
