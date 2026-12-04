@@ -12,7 +12,11 @@
 
 ### 요구사항
 
-> 직원 2명 이상이 동시에 접속해 채팅할 수 있는 다중 클라이언트 시스템이다. 서버는 `ServerSocket(9999)`을 열고 `accept()` 반복으로 접속을 받아 `Thread`로 클라이언트를 처리하며 메시지를 모두에게 전달(브로드캐스트)한다. 클라이언트는 `Socket`으로 접속해 Swing 채팅창에서 보내고 받는다. 예외는 `try - catch - finally`와 `close()`로 처리한다.
+> 여러 명이 동시에 접속해 대화하는 채팅 시스템이다.
+
+- 서버는 `ServerSocket(9999)`에서 `accept()`를 반복하고, 접속마다 `Thread`로 처리해 메시지를 모두에게 보낸다(브로드캐스트).
+- 클라이언트는 `Socket`으로 접속해 Swing 채팅창에서 보내고 받는다.
+- 예외는 `try - catch - finally`와 `close()`로 처리한다.
 
 <br>
 
@@ -30,7 +34,11 @@
 
 ### 서버
 
-> `ChatServer.main()`은 서버 소켓을 만들고 무한 반복으로 `accept()`한다. 받은 `Socket`을 `ChatHandler`로 감싸 접속자 목록(`clients`)에 넣고 새 `Thread`로 시작한다. 접속자 목록은 여러 스레드가 동시에 쓰므로 `Collections.synchronizedSet`으로 만들고, `broadcast()`는 `synchronized (clients)` 안에서 순회하며 각 핸들러의 `send()`를 호출한다.
+> `ChatServer`는 접속을 받아 `ChatHandler` 스레드로 넘긴다.
+
+- 받은 `Socket`을 `ChatHandler`로 감싸 접속자 목록(`clients`)에 넣고 스레드를 시작한다.
+- 접속자 목록은 `Collections.synchronizedSet`으로 만든다.
+- `broadcast()`는 `synchronized (clients)` 안에서 각 핸들러의 `send()`를 호출한다.
 
 <br>
 
@@ -52,7 +60,11 @@ while (true) {
 
 ### 클라이언트 핸들러
 
-> `ChatHandler`는 접속한 클라이언트 1명을 맡는 스레드이다. 생성자에서 입출력 스트림을 `BufferedReader`와 `PrintWriter`로 감싸고 한글이 깨지지 않도록 UTF-8을 명시하며 `autoFlush`를 `true`로 둔다. `run()`은 첫 줄을 닉네임으로 받아 입장을 알리고, `readLine()` 반복으로 받은 줄을 `닉네임 : 내용`으로 브로드캐스트한다. `finally`에서 접속자 목록에서 제거하고 자원을 닫은 뒤 퇴장을 알린다.
+> `ChatHandler`는 클라이언트 한 명을 맡는 스레드다.
+
+- 입출력은 `BufferedReader`와 `PrintWriter`로 감싸고 UTF-8, `autoFlush`를 지정한다.
+- 첫 줄은 닉네임으로 받아 입장을 알리고, 이후 줄은 `닉네임 : 내용`으로 보낸다.
+- `finally`에서 목록에서 빼고 자원을 닫은 뒤 퇴장을 알린다.
 
 <br>
 
@@ -62,7 +74,11 @@ while (true) {
 
 ### 클라이언트
 
-> `ChatClient`는 `connect(host, port, nickname)`에서 접속하고 스트림을 UTF-8로 만든 뒤 첫 줄로 닉네임을 보내고, 수신 전용 데몬 스레드를 시작한다. 받은 줄은 생성자로 전달받은 `Consumer<String>`(화면이 채팅창에 추가하는 동작)에 넘긴다. 연결을 끊을 때는 `socket`을 먼저 닫아야 수신 스레드의 `readLine` 대기가 풀리고, 순서를 잘못 닫으면 화면 스레드가 멈출 수 있다.
+> `ChatClient`는 서버에 접속해 메시지를 보내고 받는다.
+
+- `connect(host, port, nickname)`에서 접속해 닉네임을 보내고 수신 전용 데몬 스레드를 시작한다.
+- 받은 줄은 `Consumer<String>`으로 화면에 넘긴다.
+- 끊을 때는 `socket`을 먼저 닫아야 수신 스레드의 `readLine`이 풀린다.
 
 <br>
 
@@ -77,7 +93,7 @@ while (true) {
 
 ### 시연
 
-> 서버를 실행하고 클라이언트 화면을 2개 이상 띄워 서로 다른 닉네임으로 접속하면, 입장 알림과 대화가 양쪽 창에 모두 나타나고 한쪽을 닫으면 퇴장 알림이 나타난다.
+> 서버를 켜고 채팅 화면 두 개를 다른 닉네임으로 접속하면 입장 알림, 대화, 퇴장 알림이 양쪽에 나타난다.
 
 <br>
 
