@@ -10,7 +10,13 @@
 
 ### 프레임
 
-> Swing은 자바의 GUI(화면) 라이브러리이다. `JFrame`은 창(프레임)을 만드는 클래스로 제목을 생성자로 받는다. `setBounds(x, y, 너비, 높이)`로 위치와 크기를 정하고, `setDefaultCloseOperation(EXIT_ON_CLOSE)`는 창을 닫을 때 프로그램도 종료하며, `setVisible(true)`로 화면에 표시한다.
+> Swing은 자바의 화면(GUI) 라이브러리이고, `JFrame`은 창을 만드는 클래스다.
+
+| 메서드 | 하는 일 |
+| --- | --- |
+| `setBounds(x, y, 너비, 높이)` | 위치와 크기 |
+| `setDefaultCloseOperation(EXIT_ON_CLOSE)` | 창을 닫으면 종료 |
+| `setVisible(true)` | 화면에 표시 |
 
 <br>
 
@@ -23,7 +29,7 @@ frame.setVisible(true);
 
 <br>
 
-> `JFrame`을 상속한 클래스를 만들어 설정을 생성자에 모아 두면 `new`로 객체를 만드는 순간 창이 뜬다.
+`JFrame`을 상속한 클래스의 생성자에 설정을 모으면 객체를 만들 때 창이 뜬다.
 
 <br>
 
@@ -34,7 +40,9 @@ frame.setVisible(true);
 
 ### 패널과 컴포넌트
 
-> `JPanel`은 컴포넌트(버튼 등)를 올려 배치하는 판이고 프레임에 `add`해서 쓴다. `setLayout(null)`은 배치관리자를 쓰지 않고 컴포넌트마다 `setBounds`로 위치를 직접 지정하는 방식이다.
+> `JPanel`은 버튼 같은 컴포넌트를 올리는 판이며 프레임에 `add`해서 쓴다.
+
+`setLayout(null)`이면 컴포넌트 위치를 `setBounds`로 직접 정한다.
 
 <br>
 
@@ -57,7 +65,9 @@ frame.setVisible(true);
 
 ### 이벤트 처리
 
-> 이벤트는 클릭이나 키 입력처럼 사용자가 화면에서 일으키는 동작이다. 리스너 인터페이스를 구현하고 컴포넌트에 `addXXXListener(this)`로 연결하면 이벤트가 발생할 때 해당 메서드가 호출된다. `e.getSource()`는 이벤트가 발생한 컴포넌트이다.
+> 이벤트는 클릭이나 키 입력처럼 사용자가 일으키는 동작이다.
+
+리스너 인터페이스를 구현해 `addXXXListener(this)`로 연결하면 이벤트가 날 때 메서드가 호출된다. `e.getSource()`는 이벤트가 난 컴포넌트다.
 
 <br>
 
@@ -73,7 +83,7 @@ frame.setVisible(true);
 
 <br>
 
-> 대화 영역의 클릭한 줄은 클릭 좌표를 글자 위치(offset)로 바꾸고, 줄 번호와 줄의 시작, 끝 위치를 구해 읽는다.
+대화 영역에서 클릭한 줄은 좌표를 글자 위치(offset)로 바꿔 줄 번호와 시작, 끝 위치를 구해 읽는다.
 
 <br>
 
