@@ -2,7 +2,9 @@
 
 ### Scanner
 
-> `Scanner`는 키보드로 입력한 데이터를 읽는 클래스다. `System.in`(표준 입력 스트림, 키보드)에 연결해 객체를 만들고 `nextInt()`, `nextLine()` 같은 메서드로 값을 읽는다. 값을 입력하고 엔터를 누를 때까지 프로그램이 멈춰 기다린다.
+> `Scanner`는 키보드 입력을 읽는 클래스다.
+
+`new Scanner(System.in)`으로 만들고 `nextInt()`, `nextLine()`으로 읽는다. 엔터를 누를 때까지 프로그램이 기다린다.
 
 <br>
 

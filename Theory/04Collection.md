@@ -12,7 +12,9 @@
 
 ### 컬렉션 프레임워크
 
-> 컬렉션 프레임워크는 데이터를 효율적으로 저장, 검색, 삭제, 정렬할 수 있는 자료구조 API 집합이다. `java.util` 패키지에 있고 List, Set, Map 자료구조를 제공한다. 변수 타입을 인터페이스(`List`, `Set`, `Map`)로 선언하면 구현 클래스를 바꿔도 같은 메서드로 쓸 수 있다.
+> 컬렉션 프레임워크는 데이터를 저장하고 검색, 삭제, 정렬하는 `java.util`의 자료구조 모음이다.
+
+크게 List, Set, Map이 있고, 변수를 인터페이스 타입으로 선언하면 구현 클래스를 바꾸기 쉽다.
 
 <br>
 
@@ -20,7 +22,7 @@
 
 ### List 계열
 
-> List는 순서가 있고 중복을 허용하는 컬렉션이며 인덱스로 요소에 접근한다.
+> List는 순서가 있고 중복을 허용하며 인덱스로 접근한다.
 
 <br>
 
@@ -46,7 +48,12 @@ list.clear();                       // 전체 삭제
 
 <br>
 
-> ArrayList는 중간에 넣거나 빼면 뒤의 요소를 한 칸씩 밀어야 해 느리지만 인덱스로 바로 찾아 조회가 빠르다. LinkedList는 앞뒤 연결만 바꾸면 되어 삽입과 삭제가 빠르고, 첫 칸부터 차례로 찾아가 조회가 느리다. Stack은 웹 브라우저의 뒤로 가기, 실행 취소(Ctrl+Z), 메서드 호출 스택에 쓰인다.
+| 구분 | 삽입, 삭제 | 조회 |
+| --- | --- | --- |
+| ArrayList | 느림(뒤 요소를 밀어야 함) | 빠름 |
+| LinkedList | 빠름(연결만 바꿈) | 느림 |
+
+Stack은 뒤로 가기, 실행 취소, 메서드 호출에 쓰인다.
 
 <br>
 
@@ -57,7 +64,9 @@ list.clear();                       // 전체 삭제
 
 ### Set 계열
 
-> Set은 순서가 없고 중복을 허용하지 않는 컬렉션이다. 인덱스가 없어 `for` 문으로 접근할 수 없고 Iterator나 향상된 `for` 문으로 순회한다.
+> Set은 순서가 없고 중복을 허용하지 않는다.
+
+인덱스가 없어 Iterator나 향상된 `for`로 순회한다.
 
 <br>
 
@@ -78,11 +87,13 @@ for (String el : set) System.out.println(el);
 
 <br>
 
-> Iterator는 컬렉션의 요소를 차례로 꺼내는 반복자이다. `hasNext()`로 꺼낼 요소가 남았는지 확인하고 `next()`로 꺼내 다음 위치로 이동한다.
+> Iterator는 요소를 차례로 꺼내는 반복자다.
+
+`hasNext()`로 남은 요소를 확인하고 `next()`로 꺼낸다.
 
 <br>
 
-> 객체를 Set에 넣을 때 필드 값이 같은 객체를 중복으로 보려면 `hashCode`와 `equals`를 재정의해야 한다. 로또 번호는 Set의 크기가 6이 될 때까지 난수를 추가하면 중복 없이 뽑을 수 있다.
+필드 값이 같은 객체를 중복으로 보려면 `hashCode`와 `equals`를 재정의한다. 로또 번호는 Set의 크기가 6이 될 때까지 난수를 넣어 뽑는다.
 
 <br>
 
@@ -94,7 +105,9 @@ for (String el : set) System.out.println(el);
 
 ### Map
 
-> Map은 키(Key)와 값(Value)을 한 쌍으로 저장하는 컬렉션이다. 키는 중복될 수 없고 같은 키로 `put`하면 값이 덮어써진다. `keySet()`으로 모든 키를 얻어 `get(키)`로 값을 꺼낸다.
+> Map은 키(Key)와 값(Value)을 쌍으로 저장한다.
+
+키는 중복되지 않고, 같은 키로 `put`하면 값을 덮어쓴다. `keySet()`으로 키를 얻어 `get(키)`로 꺼낸다.
 
 <br>
 
@@ -108,7 +121,7 @@ for (String key : map.keySet()) System.out.println(key + map.get(key));
 
 <br>
 
-> 값의 자료형을 `Object`로 두면 문자열, 숫자, 배열, 리스트를 한 Map에 담아 주고받을 수 있다. 꺼낸 값은 `instanceof`로 실제 자료형을 확인해 나눠 처리한다.
+값의 자료형을 `Object`로 두면 여러 종류를 한 Map에 담을 수 있고, 꺼낼 때 `instanceof`로 확인한다.
 
 <br>
 
@@ -119,7 +132,9 @@ for (String key : map.keySet()) System.out.println(key + map.get(key));
 
 ### Properties
 
-> Properties는 `키=값` 형태의 설정 파일을 읽고 쓰는 Map 계열 클래스이다. `load()`로 파일을 읽고 `getProperty(키)`로 값을 꺼낸다. DB 접속 정보처럼 코드에 직접 쓰기 어려운 값을 파일로 분리할 때 쓰며, 스프링의 `application.properties`와 같은 방식이다.
+> Properties는 `키=값` 설정 파일을 읽고 쓰는 Map 계열 클래스다.
+
+`load()`로 읽고 `getProperty(키)`로 꺼낸다. DB 접속 정보를 파일로 분리할 때 쓰며 스프링의 `application.properties`와 같은 방식이다.
 
 <br>
 
