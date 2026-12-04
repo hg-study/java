@@ -12,7 +12,9 @@
 
 ### 요구사항
 
-> 제공된 스키마의 `Book_tbl`에 대한 등록(C), 조회(R), 수정(U), 삭제(D)를 JDBC와 Swing으로 구현한다. `Book`(VO), `DBUtil`(Connection 도우미), `BookDAO`(CRUD) 세 파일을 구현하고, SQL 인젝션을 막기 위해 `PreparedStatement`를 쓴다.
+> `Book_tbl`의 등록, 조회, 수정, 삭제를 JDBC와 Swing으로 구현한다.
+
+`Book`(VO), `DBUtil`(Connection 도우미), `BookDAO`(CRUD)를 만들고 `PreparedStatement`를 쓴다.
 
 <br>
 
@@ -30,7 +32,9 @@
 
 ### Book (VO)
 
-> VO(Value Object)는 값을 담아 옮기는 객체이다. `Book_tbl`의 컬럼 6개(`bookCode`, `classificationId`, `author`, `name`, `publisher`, `isReserve`)를 `private` 필드로 두고 생성자, getter, setter 12개, `toString()`을 만든다. 분류 번호는 NULL일 수 있어 `Integer`를 쓴다. 화면이 호출하는 시그니처는 바꾸지 않는다.
+> VO(Value Object)는 값을 담아 옮기는 객체다.
+
+`Book`은 컬럼 6개(`bookCode`, `classificationId`, `author`, `name`, `publisher`, `isReserve`)의 `private` 필드와 생성자, getter, setter, `toString()`을 가진다. 분류 번호는 NULL일 수 있어 `Integer`를 쓴다.
 
 <br>
 
@@ -48,7 +52,10 @@
 
 ### DBUtil
 
-> `getConnection()`은 `Properties`로 `config/db.properties`를 읽어 드라이버, URL, 계정, 비밀번호를 꺼낸 뒤, `Class.forName`으로 드라이버를 적재하고(JDBC 4단계 ①) `DriverManager.getConnection`으로 연결을 얻는다(②). `close(AutoCloseable...)`는 여러 자원을 `null` 확인 후 차례로 닫고 닫는 중 오류가 나도 나머지를 계속 닫는다.
+> `getConnection()`은 `config/db.properties`를 읽어 DB에 연결한다.
+
+- `Class.forName`으로 드라이버를 올리고 `DriverManager.getConnection`으로 연결한다.
+- `close(AutoCloseable...)`는 `null`을 확인하며 여러 자원을 차례로 닫는다.
 
 <br>
 
@@ -58,7 +65,9 @@
 
 ### BookDAO
 
-> DAO(Data Access Object)는 DB 접근을 전담하는 클래스이다. 네 메서드 모두 `Connection`을 얻어 `prepareStatement`로 `?`에 값을 채워 실행하고(③), `finally`에서 `DBUtil.close`로 반환한다(④).
+> DAO(Data Access Object)는 DB 접근을 맡는 클래스다.
+
+네 메서드 모두 `Connection`을 얻어 `prepareStatement`의 `?`에 값을 넣어 실행하고, `finally`에서 `DBUtil.close`를 호출한다.
 
 <br>
 
@@ -71,7 +80,7 @@
 
 <br>
 
-> NULL을 다루는 부분이 핵심이다. 저장할 때 분류 번호가 `null`이면 `setNull(index, Types.INTEGER)`를 쓰고, 읽을 때 `getInt`는 NULL을 0으로 돌려주므로 `wasNull()`로 확인해 `null`로 되돌린다.
+분류 번호가 `null`이면 `setNull(index, Types.INTEGER)`로 저장한다. `getInt`는 NULL을 0으로 돌려주므로 `wasNull()`로 확인해 `null`로 바꾼다.
 
 <br>
 
@@ -88,7 +97,7 @@ if (rs.wasNull()) classificationId = null;
 
 ### 화면 연동
 
-> 도서 관리 화면(`BookManagementUI`)은 제공된 파일이며 버튼 이벤트에서 `BookDAO`의 `insert`, `update`, `delete`, `selectAll`을 호출한다. `Book`과 `BookDAO`의 시그니처가 같으면 화면은 수정 없이 동작한다.
+> 제공된 `BookManagementUI`의 버튼이 `BookDAO`의 `insert`, `update`, `delete`, `selectAll`을 호출한다.
 
 <br>
 
