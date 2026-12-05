@@ -13,7 +13,9 @@
 
 ### 리플렉션
 
-> 리플렉션(Reflection)은 실행 중인 프로그램의 클래스, 인터페이스, 메서드, 필드 정보를 동적으로 얻고 조작하는 API이다. 컴파일할 때 알 수 없는 클래스의 정보도 얻고, 그 클래스의 메서드와 필드에 접근해 호출할 수 있다. `java.lang.reflect` 패키지를 사용한다.
+> 리플렉션(Reflection)은 실행 중에 클래스, 필드, 메서드 정보를 읽고 호출하는 API다.
+
+`java.lang.reflect` 패키지를 쓴다.
 
 <br>
 
@@ -26,7 +28,7 @@
 
 <br>
 
-> 일반 개발에서는 자주 쓰지 않지만 프레임워크, 라이브러리, 테스트 도구처럼 동적인 환경이 필요한 곳에서 유용하다. 성능 문제가 있으므로 가능하면 정적인 방법으로 코드를 작성한다.
+프레임워크, 라이브러리, 테스트 도구에서 주로 쓴다. 일반 코드에서는 성능 때문에 잘 쓰지 않는다.
 
 <br>
 
@@ -36,7 +38,7 @@
 
 ### 클래스 정보 읽기
 
-> `Class.forName("클래스 이름")`으로 `Class` 객체를 얻고 `getDeclaredFields()`, `getDeclaredConstructors()`, `getDeclaredMethods()`로 `private`을 포함한 필드, 생성자, 메서드 목록을 읽는다.
+> `Class.forName("클래스 이름")`으로 `Class` 객체를 얻고 `getDeclaredFields()`, `getDeclaredConstructors()`, `getDeclaredMethods()`로 목록을 읽는다.
 
 <br>
 
@@ -53,7 +55,15 @@ for (Field field : clazz.getDeclaredFields()) System.out.println(field);
 
 ### 객체 생성과 호출
 
-> 생성자는 `getConstructors()`로 찾아 `newInstance(값...)`로 객체를 만들고, 메서드는 `getDeclaredMethod(이름, 매개변수 타입...)`로 찾아 `invoke(객체, 값...)`로 실행하며, 필드는 `getDeclaredField(이름)`으로 찾아 `set(객체, 값)`으로 바꾼다. `private` 필드는 `setAccessible(true)`를 먼저 호출해야 접근할 수 있다. 클래스 정보만 받아 객체를 만드는 방식은 프레임워크가 객체를 만들 때 쓰는 방식이다.
+> 클래스 정보로 객체를 만들고 메서드와 필드에 접근한다.
+
+| 대상 | 찾기 | 사용 |
+| --- | --- | --- |
+| 생성자 | `getConstructors()` | `newInstance(값...)` |
+| 메서드 | `getDeclaredMethod(이름, 타입...)` | `invoke(객체, 값...)` |
+| 필드 | `getDeclaredField(이름)` | `set(객체, 값)` |
+
+`private` 필드는 `setAccessible(true)`를 먼저 호출한다.
 
 <br>
 
@@ -72,7 +82,9 @@ setName.invoke(ob, "티모");
 
 ### 어노테이션
 
-> 어노테이션(Annotation, `@`)은 다른 프로그램에게 유용한 정보를 제공하는 표시이다. 주석처럼 보이지만 컴파일러와 실행 환경이 읽어 동작에 쓴다. 컴파일러에게 문법 검사 정보를 주고, 빌드할 때 코드를 자동 생성하게 하고, 실행 중에 특정 기능을 수행하게 한다(리플렉션으로 읽음).
+> 어노테이션(Annotation, `@`)은 컴파일러와 실행 환경이 읽는 표시다.
+
+문법 검사, 코드 자동 생성, 실행 중 기능 수행(리플렉션)에 쓴다.
 
 <br>
 
@@ -90,7 +102,12 @@ setName.invoke(ob, "티모");
 
 ### 사용자 정의 어노테이션
 
-> `@interface`로 어노테이션을 정의한다. 속성은 메서드 모양으로 선언하고 `default`로 기본값을 준다. `@Retention(RUNTIME)`이어야 실행 중에 읽을 수 있고, `@Target`은 `TYPE`(클래스), `FIELD`(멤버 변수), `METHOD`(메서드) 중에서 적용 대상을 정한다. 클래스에 붙은 어노테이션은 `getAnnotation(어노테이션.class)`로 읽고 속성값은 메서드처럼 호출한다.
+> `@interface`로 어노테이션을 만든다.
+
+- 속성은 메서드 모양으로 선언하고 `default`로 기본값을 준다.
+- `@Retention(RUNTIME)`이어야 실행 중에 읽힌다.
+- `@Target`은 `TYPE`, `FIELD`, `METHOD` 중에서 정한다.
+- `getAnnotation(어노테이션.class)`로 읽는다.
 
 <br>
 
@@ -112,7 +129,9 @@ public @interface C01CustomAnnotation {
 
 ### 어노테이션 값 주입
 
-> 부모 클래스의 생성자에서 하위 클래스에 붙은 어노테이션 값을 리플렉션으로 읽고, `@C02BindFrom`이 붙은 필드에 채워 넣는다. 필드 이름과 어노테이션 속성 이름이 다르면 `BindFrom`의 값으로 연결한다. 기본형과 래퍼형(`int`와 `Integer`)은 서로 넣을 수 있게 처리한다. 스프링 같은 프레임워크가 값을 주입하는 원리를 단순화한 연습이다.
+> 부모 생성자가 자식 클래스의 어노테이션 값을 읽어 `@C02BindFrom` 필드에 넣는 연습이다.
+
+이름이 다르면 `BindFrom`의 값으로 연결하고, `int`와 `Integer`는 서로 넣을 수 있게 처리한다.
 
 <br>
 
